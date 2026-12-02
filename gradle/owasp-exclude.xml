@@ -43,24 +43,26 @@
   </suppress>
   <suppress>
     <notes><![CDATA[
-      file name: spring-boot-loader-2.7.18.jar
-      We are pinned to Spring Boot 2.7.x on Java 17. There is no newer 2.7.x release in Maven Central,
-      so these CVEs cannot be remediated by an in-line version bump at the moment.
-    ]]></notes>
-    <packageUrl regex="true">^pkg:maven/org\.springframework\.boot/spring-boot-loader@2\.7\.18$</packageUrl>
-    <cve>CVE-2026-40972</cve>
-    <cve>CVE-2026-40973</cve>
-    <cve>CVE-2026-40974</cve>
-    <cve>CVE-2026-40975</cve>
-    <cve>CVE-2026-40977</cve>
-  </suppress>
-  <suppress>
-    <notes><![CDATA[
-      Jetty 10.0.26 is the newest Jetty 10 release available in Maven Central. Remediation for this CVE
-      requires moving off the Jetty 10 line, which is outside the current Java 17 / Jetty 10 constraints.
+      Jetty 10.0.26 is the newest public Jetty 10 release in Maven Central. No compatible public
+      10.x update is available; remediation requires a separately supported patched build or a major
+      Jetty-line upgrade, deferred to the dependency-modernization effort. Java 21 is not the constraint.
     ]]></notes>
     <packageUrl regex="true">^pkg:maven/org\.eclipse\.jetty(\.http2|\.websocket)?/.+@10\.0\.26$</packageUrl>
     <cve>CVE-2026-2332</cve>
+  </suppress>
+  <suppress>
+    <notes><![CDATA[
+      CVE-2026-95533 allows deeply recursive JSON input to trigger StackOverflowError in Jetty's
+      jetty-util-ajax parser. This module resolves 10.0.26 transitively from Interlok Core/Common and
+      the Jetty BOM. Maven Central has no later public Jetty 10.x release; the fixed Jetty 10.0.34
+      build is available through commercial HeroDevs NES, which is not configured here. Otherwise
+      remediation requires a Jetty major-line upgrade, deferred to dependency modernization. This
+      suppression records the unresolved risk and is not remediation.
+      https://www.cve.org/CVERecord?id=CVE-2026-95533
+      https://docs.herodevs.com/jetty/release-notes/jetty-10-0
+    ]]></notes>
+    <packageUrl>pkg:maven/org.eclipse.jetty/jetty-util-ajax@10.0.26</packageUrl>
+    <cve>CVE-2026-95533</cve>
   </suppress>
   <suppress>
     <notes><![CDATA[
