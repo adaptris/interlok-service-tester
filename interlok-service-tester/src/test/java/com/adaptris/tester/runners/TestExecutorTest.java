@@ -16,7 +16,6 @@
 
 package com.adaptris.tester.runners;
 
-import static com.github.stefanbirkner.systemlambda.SystemLambda.catchSystemExit;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
@@ -80,16 +79,19 @@ public class TestExecutorTest {
 
   @Test
   public void executeFailedTest() throws Exception {
-    int exitCode = catchSystemExit(() -> {
-      final String serviceFile = "simple_sample_fail.xml";
-      File testFile = new File(this.getClass().getClassLoader().getResource(serviceFile).getFile());
-      GuidGenerator o = new GuidGenerator();
-      File tempDir = TempFileUtils.createTrackedDir(o);
-      TestExecutor.main(new String[] { "-serviceTest", testFile.getAbsolutePath(), "-serviceTestOutput", tempDir.getAbsolutePath() });
-      File expectedFile = new File(tempDir, "TEST-TestList.Test1.xml");
-      assertTrue(expectedFile.exists());
-    });
-    assertEquals(1, exitCode);
+    final String serviceFile = "simple_sample_fail.xml";
+    File testFile = new File(this.getClass().getClassLoader().getResource(serviceFile).toURI());
+    GuidGenerator o = new GuidGenerator();
+    File tempDir = TempFileUtils.createTrackedDir(o);
+    String javaExecutable = new File(System.getProperty("java.home"), "bin" + File.separator
+        + (File.separatorChar == '\\' ? "java.exe" : "java")).getAbsolutePath();
+    Process process = new ProcessBuilder(javaExecutable, "-cp", System.getProperty("test.runtime.classpath"),
+        TestExecutor.class.getName(), "-serviceTest", testFile.getAbsolutePath(),
+        "-serviceTestOutput", tempDir.getAbsolutePath()).redirectErrorStream(true)
+            .redirectOutput(ProcessBuilder.Redirect.DISCARD).start();
+    assertEquals(1, process.waitFor());
+    File expectedFile = new File(tempDir, "TEST-TestList.Test1.xml");
+    assertTrue(expectedFile.exists());
   }
 
   @Test
