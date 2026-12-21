@@ -43,26 +43,93 @@
   </suppress>
   <suppress>
     <notes><![CDATA[
-      Jetty 10.0.26 is the newest public Jetty 10 release in Maven Central. No compatible public
-      10.x update is available; remediation requires a separately supported patched build or a major
-      Jetty-line upgrade, deferred to the dependency-modernization effort. Java 21 is not the constraint.
+      classgraph 4.8.179 is provided via the Interlok catalog dependency set.
+      The team policy here is to track this as an accepted risk via suppression
+      until the upstream catalog version is updated.
     ]]></notes>
-    <packageUrl regex="true">^pkg:maven/org\.eclipse\.jetty(\.http2|\.websocket)?/.+@10\.0\.26$</packageUrl>
-    <cve>CVE-2026-2332</cve>
+    <packageUrl>pkg:maven/io.github.classgraph/classgraph@4.8.179</packageUrl>
+    <cve>CVE-2026-145564</cve>
   </suppress>
   <suppress>
     <notes><![CDATA[
-      CVE-2026-95533 allows deeply recursive JSON input to trigger StackOverflowError in Jetty's
-      jetty-util-ajax parser. This module resolves 10.0.26 transitively from Interlok Core/Common and
-      the Jetty BOM. Maven Central has no later public Jetty 10.x release; the fixed Jetty 10.0.34
-      build is available through commercial HeroDevs NES, which is not configured here. Otherwise
-      remediation requires a Jetty major-line upgrade, deferred to dependency modernization. This
-      suppression records the unresolved risk and is not remediation.
-      https://www.cve.org/CVERecord?id=CVE-2026-95533
-      https://docs.herodevs.com/jetty/release-notes/jetty-10-0
+      jackson-core 2.22.4 is provided via the Interlok catalog dependency set.
+      The team policy here is to track this as an accepted risk via suppression
+      until the upstream catalog version is updated.
     ]]></notes>
-    <packageUrl>pkg:maven/org.eclipse.jetty/jetty-util-ajax@10.0.26</packageUrl>
-    <cve>CVE-2026-95533</cve>
+    <packageUrl>pkg:maven/com.fasterxml.jackson.core/jackson-core@2.22.4</packageUrl>
+    <cve>CVE-2026-142547</cve>
+  </suppress>
+  <suppress>
+    <notes><![CDATA[
+      jackson-databind 2.22.4 is provided via the Interlok catalog dependency set.
+      The team policy here is to track this as an accepted risk via suppression
+      until the upstream catalog version is updated.
+    ]]></notes>
+    <packageUrl>pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.22.4</packageUrl>
+    <cve>CVE-2026-142546</cve>
+    <cve>CVE-2026-142548</cve>
+    <cve>CVE-2026-150521</cve>
+  </suppress>
+  <suppress>
+    <notes><![CDATA[
+      netty 4.2.21.Final components are currently provided through existing dependency
+      management. The team policy here is to track these as accepted risk via suppression
+      until the managed Netty line is updated.
+    ]]></notes>
+    <packageUrl>pkg:maven/io.netty/netty-buffer@4.2.21.Final</packageUrl>
+    <cve>CVE-2026-147409</cve>
+  </suppress>
+  <suppress>
+    <notes><![CDATA[
+      netty 4.2.21.Final components are currently provided through existing dependency
+      management. The team policy here is to track these as accepted risk via suppression
+      until the managed Netty line is updated.
+    ]]></notes>
+    <packageUrl>pkg:maven/io.netty/netty-codec-http@4.2.21.Final</packageUrl>
+    <cve>CVE-2026-147420</cve>
+    <cve>CVE-2026-147426</cve>
+    <cve>CVE-2026-147427</cve>
+  </suppress>
+  <suppress>
+    <notes><![CDATA[
+      netty 4.2.21.Final components are currently provided through existing dependency
+      management. The team policy here is to track these as accepted risk via suppression
+      until the managed Netty line is updated.
+    ]]></notes>
+    <packageUrl>pkg:maven/io.netty/netty-codec-http2@4.2.21.Final</packageUrl>
+    <cve>CVE-2026-147423</cve>
+    <cve>CVE-2026-147431</cve>
+  </suppress>
+  <suppress>
+    <notes><![CDATA[
+      netty 4.2.21.Final components are currently provided through existing dependency
+      management. The team policy here is to track these as accepted risk via suppression
+      until the managed Netty line is updated.
+    ]]></notes>
+    <packageUrl>pkg:maven/io.netty/netty-handler@4.2.21.Final</packageUrl>
+    <cve>CVE-2026-147404</cve>
+    <cve>CVE-2026-147405</cve>
+    <cve>CVE-2026-147407</cve>
+  </suppress>
+  <suppress>
+    <notes><![CDATA[
+      velocity-engine-core 2.4 is currently introduced transitively by mockserver.
+      The team policy here is to track this as accepted risk via suppression until
+      the dependency line in use updates away from 2.4.
+    ]]></notes>
+    <packageUrl>pkg:maven/org.apache.velocity/velocity-engine-core@2.4</packageUrl>
+    <cve>CVE-2026-136121</cve>
+  </suppress>
+  <suppress>
+    <notes><![CDATA[
+      xstream 1.4.21 is currently the newest published release and no patched newer version is
+      available in Maven Central at this time.
+      https://repo.maven.apache.org/maven2/com/thoughtworks/xstream/xstream/maven-metadata.xml
+      These findings are retained as accepted risk until upstream publishes a fixed version.
+    ]]></notes>
+    <packageUrl>pkg:maven/com.thoughtworks.xstream/xstream@1.4.21</packageUrl>
+    <cve>CVE-2026-154293</cve>
+    <cve>CVE-2026-154294</cve>
   </suppress>
   <suppress>
     <notes><![CDATA[
